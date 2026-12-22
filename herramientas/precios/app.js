@@ -9,7 +9,7 @@ const copia = f => f.map(x => ({ ...x }));
 function publicar(texto) {
   try { localStorage.setItem('planilla:' + id, JSON.stringify(filas)); } catch { /* sin almacenamiento */ }
   $('#deshacer').disabled = !atras.length;
-  $('.cambio').textContent = texto || '';
+  $('.hecho').textContent = texto || '';
   $$('.hojita tbody tr').forEach((tr, i) => tr.classList.toggle('cambio', JSON.stringify(filas[i]) !== JSON.stringify(original[i])));
 }
 function dibujar() {
@@ -38,7 +38,7 @@ $('.ejemplo select').onchange = e => { id = e.target.value; history.replaceState
 $('[data-reiniciar]').onclick = () => abrir(true);
 $('.hojita tbody').onchange = e => {
   const { i, c } = e.target.dataset, v = c === 'precio' ? String(aNumero(e.target.value)) : e.target.value.trim();
-  if (c === 'precio') { if (!+v) { e.target.value = num(aNumero(filas[i][c])); $('.cambio').textContent = ''; return; } e.target.value = num(+v); }
+  if (c === 'precio') { if (!+v) { e.target.value = num(aNumero(filas[i][c])); $('.hecho').textContent = ''; return; } e.target.value = num(+v); }
   if (filas[i][c] === v) return;
   recordar(); filas[i][c] = v; publicar('Web actualizada');
 };
