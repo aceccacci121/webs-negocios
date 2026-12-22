@@ -28,7 +28,10 @@ async function abrir(limpio) {
   filas = !limpio && Array.isArray(g) && g.length === original.length ? g : copia(original);
   atras = [];
   dibujar(); publicar();
-  $('.tel iframe').src = `${e.web}?planilla=prueba${e.ancla}`;
+  // Baja hasta los precios dentro de la vista previa, sin mover la página de afuera.
+  const marco = $('.tel iframe');
+  marco.onload = () => setTimeout(() => { const w = marco.contentWindow, x = w.document.querySelector(e.ancla); if (x) w.scrollTo({ top: x.getBoundingClientRect().top + w.scrollY - 70, behavior: 'instant' }); }, 300);
+  marco.src = `${e.web}?planilla=prueba`;
 }
 const recordar = () => { atras.push(copia(filas)); if (atras.length > 30) atras.shift(); };
 
