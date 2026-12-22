@@ -14,11 +14,14 @@ Para mandarle a un cliente la de su rubro: `herramientas/inventario/?rubro=veter
 
 ## Conectar una web a la hoja de Google del cliente
 
-1. Crear una hoja con las mismas columnas que `parrilla/carta.csv` o `corralon/catalogo.csv`.
-2. En la hoja: Archivo, Compartir, Publicar en la web. Elegir la hoja y el formato CSV.
-3. Copiar la dirección en `PLANILLA`, al principio del `app.js` del sitio.
+1. Crear una hoja con las mismas columnas que `parrilla/carta.csv` o `corralon/catalogo.csv`, y ponerle nombre a la pestaña ("Carta", "Catálogo").
+2. Compartirla como "Cualquier persona con el enlace" y "Lector". Solo el dueño, y quien él sume, puede editarla.
+3. Copiar el id de la hoja, que es la parte larga de la dirección entre `/d/` y `/edit`.
+4. En el `app.js` del sitio: `const PLANILLA = hojaDeGoogle('id de la hoja', 'Carta');`
 
-La hoja publicada la puede ver cualquiera con la dirección: tiene que llevar solo precios, nunca datos de clientes. Google tarda unos minutos en reflejar los cambios. Si la hoja no responde, el sitio usa el CSV que tiene guardado.
+La parrilla de muestra ya funciona así. Si la hoja no responde en 5 segundos, el sitio usa el CSV que tiene guardado.
+
+Cualquiera que tenga el link puede ver la hoja: tiene que llevar solo precios, nunca datos de clientes.
 
 ## De muestra a uso real
 

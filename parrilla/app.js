@@ -1,6 +1,6 @@
-// La carta sale de una planilla: carta.csv o una hoja de Google publicada como CSV.
-// Para usar la del cliente se cambia esta dirección. Si no responde, se muestra carta.csv.
-const PLANILLA = 'carta.csv';
+// La carta sale de esta hoja de Google (cualquiera con el link puede verla, solo el dueño la edita).
+// Para otro cliente se cambia el id de la hoja. Si no responde, se muestra carta.csv.
+const PLANILLA = hojaDeGoogle('1s8ce5dFAswEyDey2dPG9IFTv22R6T4YJEEeQ5EjzqcY', 'Carta');
 let CARTA = {}, platos = [];
 
 function armarCarta(filas) {

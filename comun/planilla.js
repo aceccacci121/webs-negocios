@@ -1,4 +1,4 @@
-// Lectura de planillas: archivos CSV, hojas de Google publicadas como CSV y la planilla de prueba de herramientas/precios.
+// Lectura de planillas: archivos CSV, hojas de Google compartidas con link y la planilla de prueba de herramientas/precios.
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const llano = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const aId = t => llano(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -29,8 +29,12 @@ function leerCSV(texto) {
   return filas.filter(f => f.some(c => c.trim())).map(f => Object.fromEntries(columnas.map((c, i) => [c, (f[i] ?? '').trim()])));
 }
 
+// Dirección para leer una hoja de Google compartida como "cualquiera con el link puede ver".
+const hojaDeGoogle = (id, hoja) => `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(hoja)}`;
+
+// Espera hasta 5 segundos, para no dejar la página vacía si la hoja no responde.
 async function traerCSV(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
+  const r = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error(`La planilla respondió ${r.status}`);
   const filas = leerCSV(await r.text());
   if (!filas.length) throw new Error('La planilla está vacía');

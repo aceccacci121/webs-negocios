@@ -1,5 +1,5 @@
-// El catálogo sale de una planilla: catalogo.csv o una hoja de Google publicada como CSV.
-// Para usar la del cliente se cambia esta dirección. Si no responde, se muestra catalogo.csv.
+// El catálogo sale de una planilla. Para usar la hoja de Google de un cliente: hojaDeGoogle('id de la hoja', 'Catálogo').
+// Si no responde, se muestra catalogo.csv.
 const PLANILLA = 'catalogo.csv';
 let P = [];
 const armarCatalogo = filas => {
