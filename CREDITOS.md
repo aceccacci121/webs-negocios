@@ -11,7 +11,7 @@ Vienen de Unsplash y Pexels, según el nombre original de cada archivo. Sus lice
 | `parrilla/brasas.webp` | Cristian Rojas | [Pexels](https://www.pexels.com/photo/8477355/) |
 | `parrilla/vinos.webp` | Hermes Rivera | [Unsplash](https://unsplash.com/photos/aK6WGqxyHFw) |
 | `parrilla/salon.webp` | Pratama Ryan | [Unsplash](https://unsplash.com/photos/bq4I_3cOf1s) |
-| `parrilla/tabla.webp` | Hasan Kurt | [Pexels](https://www.pexels.com/photo/10749578/) |
+| `parrilla/compartir.jpg` | Hasan Kurt | [Pexels](https://www.pexels.com/photo/10749578/) |
 | `corralon/portada.webp` | Jeriden Villegas | [Unsplash](https://unsplash.com/photos/VLPUm5wP5Z0) |
 | `corralon/deposito.webp` | Cottonbro Studio | [Pexels](https://www.pexels.com/photo/7019213/) |
 | `corralon/hierros.webp` | Etienne Girardet | [Unsplash](https://unsplash.com/photos/sgYamIzhAhg) |
