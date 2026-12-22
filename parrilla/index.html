@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuatro Leños | Parrilla en zona norte</title>
+<meta name="description" content="Parrilla a leña. Mirá la carta, pedí por WhatsApp o reservá tu mesa. Sitio de muestra.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cuatro Leños | Parrilla">
+<meta property="og:description" content="Carta, pedidos y reservas por WhatsApp. Sitio de muestra.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/parrilla/tabla.webp">
+<link rel="stylesheet" href="../comun/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#carta">Ir a la carta</a>
+<p class="muestra">Sitio de muestra. El negocio y los precios son de ejemplo.</p>
+<header class="cabeza"><div class="in">
+  <a class="logo" href="#inicio">Cuatro Leños</a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#ubicacion">Horarios y ubicación</a></nav>
+  <a class="boton" href="#reservas">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="portada" id="inicio">
+  <img src="portada.webp" alt="Bife con hueso sobre las brasas de la parrilla" width="1920" height="1080" fetchpriority="high">
+  <div class="in"><h1>Parrilla a leña, mediodía y noche</h1>
+  <p>Cortes al punto que pidas, achuras y ensaladas del día. Comé en el salón o pedí para llevar.</p>
+  <div class="acciones"><a class="boton" href="#carta">Ver la carta</a><a class="boton claro" href="#reservas">Reservar mesa</a></div></div>
+</section>
+
+<section class="datos"><dl class="in">
+  <div><dt>Abierto</dt><dd>Miércoles a domingo, 12 a 16 y 20 a 24</dd></div>
+  <div><dt>Dónde</dt><dd>Av. de Ejemplo 1420, zona norte</dd></div>
+  <div><dt>Envíos</dt><dd>Hasta 4 km, por la noche</dd></div>
+</dl></section>
+
+<section class="carta in" id="carta">
+  <div class="titulo"><h2>La carta</h2><p>Sumá los platos y mandanos el pedido por WhatsApp.</p></div>
+  <div class="rubros" role="group" aria-label="Secciones de la carta"></div>
+  <div class="cuerpo">
+    <div class="lista"></div>
+    <aside class="pedido" id="pedido" aria-label="Tu pedido">
+      <h3>Tu pedido</h3>
+      <ul aria-live="polite"></ul>
+      <form>
+        <fieldset><legend>¿Cómo lo querés?</legend>
+          <label><input type="radio" name="modo" id="m1" value="Para llevar" checked>Para llevar</label>
+          <label><input type="radio" name="modo" id="m2" value="Envío">Envío</label>
+          <label><input type="radio" name="modo" id="m3" value="En la mesa">Estoy en la mesa</label></fieldset>
+        <label class="campo"><span id="pide">¿A qué hora pasás?</span><input id="detalle" autocomplete="off" required></label>
+        <button class="boton">Enviar por WhatsApp</button>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section class="fotos" aria-label="Fotos de la parrilla">
+  <img src="brasas.webp" alt="Bifes sobre la parrilla" loading="lazy" width="1000" height="667">
+  <img src="asado.webp" alt="Carne asada servida en tabla" loading="lazy" width="1000" height="668">
+  <img src="vinos.webp" alt="Botellas de vino en la bodega" loading="lazy" width="900" height="900">
+</section>
+
+<section class="reserva" id="reservas"><div class="in">
+  <div><h2>Reservá tu mesa</h2>
+  <p>Te confirmamos por WhatsApp en el horario de atención. Para grupos de más de diez personas armamos menú fijo.</p>
+  <form>
+    <label class="campo">Día<select id="dia"></select></label>
+    <label class="campo">Hora<select id="hora"><option>12:30</option><option>13:30</option><option>14:30</option><option>20:30</option><option selected>21:30</option><option>22:30</option></select></label>
+    <label class="campo">Personas<select id="gente"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 a 10</option><option>Más de 10</option></select></label>
+    <label class="campo">A nombre de<input id="quien" autocomplete="name" required></label>
+    <button class="boton">Pedir la reserva</button>
+  </form></div>
+  <img src="salon.webp" alt="Salón con mesas de madera y barra al fondo" loading="lazy" width="1200" height="1200">
+</div></section>
+
+<section class="ubi in" id="ubicacion">
+  <div><h2>Horarios y ubicación</h2><p>Av. de Ejemplo 1420, zona norte. Estacionamiento propio con entrada por el costado.</p><p>Teléfono: 11 0000-0000</p></div>
+  <table><caption class="oculto">Horarios por día</caption><tbody>
+    <tr><th>Lunes y martes</th><td>Cerrado</td></tr>
+    <tr><th>Miércoles y jueves</th><td>12 a 16 y 20 a 24</td></tr>
+    <tr><th>Viernes y sábado</th><td>12 a 16 y 20 a 1</td></tr>
+    <tr><th>Domingo</th><td>12 a 17 y 20 a 24</td></tr></tbody></table>
+</section>
+</main>
+<footer class="pie"><div class="in pie-credito"><span>Cuatro Leños, parrilla</span><span>Efectivo, débito, crédito y transferencia</span><span>Sitio hecho por Agustín Ceccacci</span></div></footer>
+<a class="barra" href="#pedido" hidden></a>
+<script src="../comun/base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

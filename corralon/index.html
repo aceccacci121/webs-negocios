@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres Hornos | Materiales para la construcción</title>
+<meta name="description" content="Catálogo de materiales, calculadora de obra y presupuesto por WhatsApp. Sitio de muestra.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tres Hornos | Materiales para la construcción">
+<meta property="og:description" content="Catálogo de materiales, calculadora de obra y presupuesto por WhatsApp. Sitio de muestra.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/corralon/portada.webp">
+<link rel="stylesheet" href="../comun/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#catalogo">Ir al catálogo</a>
+<p class="muestra">Sitio de muestra. El negocio y los precios son de ejemplo.</p>
+<div class="arriba"><div class="in"><span>Lunes a viernes de 7:30 a 17, sábados hasta las 13</span><span>Ventas: 11 0000-0000</span></div></div>
+<header class="cabeza"><div class="in">
+  <a class="logo" href="#inicio">Tres Hornos<small>Materiales para la construcción</small></a>
+  <form class="buscar" role="search"><label class="oculto" for="busca">Buscar material</label><input id="busca" type="search" placeholder="Buscar cemento, hierro del 8, chapa" autocomplete="off"><button>Buscar</button></form>
+  <a class="milista" href="#lista">Mi lista <b>0</b></a>
+</div>
+<nav aria-label="Principal"><div class="in"><a href="#catalogo">Catálogo</a><a href="#calculadora">Calculadora de materiales</a><a href="#entregas">Entregas</a><a href="#lista">Pedir presupuesto</a></div></nav></header>
+
+<main id="inicio">
+<section class="portada in">
+  <div class="grande"><img src="portada.webp" alt="Obrero cortando tirantes de madera en una obra" width="1600" height="1067" fetchpriority="high"><div><h1>Materiales para tu obra, del cimiento al techo</h1><p>Armá la lista y te mandamos el presupuesto en el día.</p><a class="boton" href="#catalogo">Ver catálogo</a></div></div>
+  <a class="chica" href="#calculadora"><h2>Calculá cuántos ladrillos y bolsas necesitás</h2><span>Abrir la calculadora</span></a>
+  <a class="chica foto" href="#entregas"><img src="hierros.webp" alt="" width="1000" height="663"><div><h2>Entrega en obra con hidrogrúa</h2><span>Ver zonas y horarios</span></div></a>
+</section>
+
+<section class="catalogo in" id="catalogo">
+  <aside><h2>Catálogo</h2><div class="rub" role="group" aria-label="Rubros"></div></aside>
+  <div><p class="cuantos" aria-live="polite"></p>
+  <table class="prods"><thead><tr><th>Código</th><th>Producto</th><th>Precio</th><th><span class="oculto">Cantidad</span></th></tr></thead><tbody></tbody></table>
+  <p class="aviso">Precios de lista con IVA, sujetos a stock. Por pallet o camión completo, pedinos precio.</p></div>
+</section>
+
+<section class="calc" id="calculadora"><div class="in">
+  <div><h2>Calculadora de materiales</h2><p>Poné las medidas y te decimos qué comprar. Suma un 5 % por roturas y recortes.</p>
+  <form><label class="campo ancho">Qué vas a hacer<select id="obra"><option value="h12">Pared de ladrillo hueco de 12</option><option value="h18">Pared de ladrillo hueco de 18</option><option value="cp">Contrapiso de 10 cm</option></select></label>
+  <label class="campo">Largo en metros<input id="largo" type="number" min="0.5" max="100" step="0.1" value="6" inputmode="decimal"></label>
+  <label class="campo"><span id="l2">Alto en metros</span><input id="alto" type="number" min="0.5" max="100" step="0.1" value="2.6" inputmode="decimal"></label></form></div>
+  <div class="res"><table aria-live="polite"><caption></caption><tbody></tbody></table><button class="boton" type="button">Sumar a mi lista</button><p>Cálculo orientativo. Lo revisamos con vos antes de cotizar.</p></div>
+</div></section>
+
+<section class="lista in" id="lista"><h2>Mi lista</h2><div class="dos">
+  <div><table><tbody></tbody></table><p class="total"></p></div>
+  <form><label class="campo">Nombre o empresa<input id="quien" autocomplete="name" required></label><label class="campo">Dirección de la obra (vacío si retirás)<input id="obraen" autocomplete="street-address"></label><button class="boton">Pedir presupuesto por WhatsApp</button></form></div>
+</section>
+
+<section class="entregas" id="entregas"><div class="in">
+  <img src="deposito.webp" alt="Depósito con estanterías de materiales" loading="lazy" width="1000" height="667">
+  <div><h2>Entregas y retiro</h2>
+  <dl><div><dt>Hasta 10 km</dt><dd>Entrega en 24 a 48 horas</dd></div><div><dt>Más de 10 km</dt><dd>Se coordina el día según la zona</dd></div><div><dt>Descarga</dt><dd>Camión con hidrogrúa para pallets</dd></div><div><dt>Retiro</dt><dd>Av. de Ejemplo 1255, portón de carga</dd></div></dl></div>
+</div></section>
+</main>
+<footer class="pie"><div class="in cols"><div><b>Tres Hornos</b><p>Av. de Ejemplo 1255, zona norte</p></div><div><b>Atención</b><p>Lunes a viernes de 7:30 a 17<br>Sábados de 7:30 a 13</p></div><div><b>Pagos</b><p>Efectivo, transferencia y tarjetas<br>Factura A y B</p></div></div><div class="in pie-credito"><span>Los precios pueden cambiar sin aviso</span><span>Sitio hecho por Agustín Ceccacci</span></div></footer>
+<script src="../comun/base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+:root{color-scheme:light;--fondo:#fff;--tinta:#15313a;--marca:#0b6a78;--marca2:#084f5a;--linea:#d3dfe1;--suave:#edf4f5;--gris:#4f686f;--texto:"Albert Sans Variable",system-ui,sans-serif;--titulo:"Albert Sans Variable",system-ui,sans-serif;--radio:8px}
+body{font-size:17px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.2vw,38px)}
+.cabeza{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linea)}
+.cabeza .in{display:flex;align-items:center;gap:30px;min-height:74px}
+.logo{font:800 27px/1 var(--titulo);letter-spacing:-.03em;color:var(--marca);text-decoration:none;margin-right:auto}
+.logo span{display:block;font:500 13.5px/1.2 var(--texto);letter-spacing:0;color:var(--gris);margin-top:3px}
+.cabeza nav{display:flex;gap:26px}.cabeza nav a{text-decoration:none;font-weight:500;padding:12px 0}.cabeza nav a:hover{color:var(--marca)}
+.portada{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--suave);position:relative;min-height:540px}
+.portada .in{grid-area:1/1/2/3}
+.portada .in>div{width:min(500px,44%)}
+.portada img{grid-area:1/2;width:100%;height:100%;position:absolute;inset:0;object-position:50% 50%}
+.portada h1{font-size:clamp(36px,4.4vw,56px);line-height:1.06}
+.portada p{font-size:19px;margin:18px 0 28px;color:var(--gris)}
+.portada{padding-block:0}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.claro{background:#fff;border-color:var(--marca);color:var(--marca)}.claro:hover{background:#dcebed}
+.urgencia{background:#fbe9e4;color:#5d1e10}
+.urgencia .in{display:flex;align-items:center;justify-content:space-between;gap:12px 30px;padding-block:14px;flex-wrap:wrap}
+.urgencia .boton{background:#b2361c;min-height:44px}.urgencia .boton:hover{background:#8d2813}
+.servicios{padding-block:clamp(48px,7vw,88px)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+.tres img{width:100%;aspect-ratio:1.4;border-radius:10px}
+.tres article:first-child img{object-position:50% 22%}
+.tres h3{font-size:21px;margin:16px 0 6px}
+.tres p{color:var(--gris)}
+.servicios table{margin-top:46px}
+.servicios caption{text-align:left;font-weight:700;font-size:21px;padding-bottom:10px}
+.servicios th,.servicios td{padding:13px 0;border-top:1px solid var(--linea);font-weight:500}
+.servicios td{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
+.turnos{background:var(--suave)}
+.turnos .in{display:grid;grid-template-columns:.85fr 1.25fr;gap:clamp(28px,5vw,70px);padding-block:clamp(48px,7vw,88px);align-items:start}
+.intro p{margin:10px 0 24px;color:var(--gris)}
+.intro img{width:100%;border-radius:10px;aspect-ratio:1.1}
+.turnos form{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.turnos fieldset,.resumen,.turnos form .boton{grid-column:1/-1}
+.turnos legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 15px;border:1px solid #a9bdc1;border-radius:8px;cursor:pointer}
+.ops label:hover{border-color:var(--marca)}
+.ops input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.ops label:has(:checked){background:var(--marca);border-color:var(--marca);color:#fff;font-weight:600}
+.ops label:has(:disabled){color:#87989c;background:#f0f3f3;border-color:#dfe6e7;text-decoration:line-through}
+.ops label:has(:focus-visible){outline:3px solid var(--marca);outline-offset:2px}
+.resumen{padding-top:16px;border-top:1px solid var(--linea);font-weight:500}
+.preguntas{display:grid;grid-template-columns:.85fr 1.25fr;gap:clamp(20px,5vw,70px);padding-block:clamp(48px,7vw,88px)}
+summary{font-weight:600;font-size:18px;padding:16px 0;cursor:pointer}
+details{border-bottom:1px solid var(--linea)}details p{padding-bottom:18px;color:var(--gris)}
+.ubi{border-top:1px solid var(--linea)}
+.ubi dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:32px}
+.ubi dt{font-weight:700}.ubi dd{color:var(--gris)}
+.pie{background:var(--tinta);color:#d2e0e3}
+@media(max-width:860px){
+.cabeza nav{display:none}.cabeza .boton{min-height:42px;padding:0 16px}
+.portada{display:block}.portada img{position:static;height:auto;aspect-ratio:1.35}.portada .in>div{width:auto;padding-block:36px 30px}
+.tres,.turnos .in,.preguntas{grid-template-columns:minmax(0,1fr)}.intro img{display:none}.intro p{margin-bottom:0}
+.turnos form{grid-template-columns:1fr}.ubi dl{grid-template-columns:1fr 1fr}
+}

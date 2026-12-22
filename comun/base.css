@@ -1,0 +1,51 @@
+/* Base compartida: reinicio, utilidades y ventana del mensaje de WhatsApp.
+   Cada sitio define en :root sus colores (--fondo, --tinta, --marca, --linea, --suave) y tipografías (--texto, --titulo). */
+@import url(fuentes.css);
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--texto);background:var(--fondo);color:var(--tinta);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0}
+legend{padding:0}
+h1,h2,h3{font-family:var(--titulo);line-height:1.12;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+img{object-fit:cover;height:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--foco,var(--marca));outline-offset:2px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.salto{position:absolute;left:8px;top:-60px;background:#fff;color:#111;padding:10px 16px;z-index:20}
+.salto:focus{top:8px}
+.muestra{font-size:13px;line-height:1.4;text-align:center;padding:6px 16px;background:#eceeef;color:#3c4246}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:var(--radio,4px);background:var(--marca);color:var(--sobre,#fff);font-weight:600;text-decoration:none;text-align:center;white-space:nowrap;transition:background .15s}
+.boton:hover{background:var(--marca2)}
+.boton:disabled{opacity:.45}
+.campo{display:grid;gap:6px;font-weight:600;font-size:15px}
+.campo input,.campo select{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--borde,#a9b0b4);border-radius:var(--radio,4px);background:#fff;color:#1b1f22;font-weight:400;font-size:16px}
+.campo select{padding-right:4px;text-overflow:ellipsis}
+.cant{display:inline-flex;align-items:center}
+.cant button{width:40px;height:40px;border:1px solid var(--borde,#a9b0b4);background:#fff;color:var(--tinta);border-radius:var(--radio,4px);font-size:19px;line-height:1}
+.cant button:hover{border-color:var(--tinta)}
+.cant output{min-width:38px;text-align:center;font-weight:600}
+.pie-credito{font-size:14px;padding-block:18px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+.wa{border:0;padding:0;width:min(440px,100% - 28px);max-height:calc(100% - 28px);border-radius:10px;background:#fff;color:#14211b;font:16px/1.5 system-ui,sans-serif;box-shadow:0 24px 70px rgb(0 0 0/.4)}
+.wa::backdrop{background:rgb(10 12 12/.62)}
+.wa header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 8px 12px 20px;position:static;background:none;border:0}
+.wa header b{font-size:17px}
+.wa header button{border:0;background:none;width:44px;height:44px;font-size:26px;line-height:1}
+.wa .chat{background:#e7ddd3;padding:20px 16px}
+.wa .globo{margin-left:auto;width:fit-content;max-width:94%;background:#d9fdd3;border-radius:10px 2px 10px 10px;padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.wa footer{padding:16px 20px 20px;display:grid;gap:10px;background:none;color:inherit;margin:0}
+.wa footer p{font-size:14px;color:#4a5750}
+.wa footer a,.wa footer button{display:grid;place-items:center;min-height:48px;border-radius:6px;font-weight:600;text-decoration:none;border:0}
+.wa footer a{background:#0b7a55;color:#fff}
+.wa footer button{background:#eef1ef;color:#14211b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
