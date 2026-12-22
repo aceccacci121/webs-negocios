@@ -36,6 +36,10 @@ Más detalle en [herramientas/README.md](herramientas/README.md).
 
 Para adaptar un sitio a un negocio real se cambian los colores de `:root` en `estilo.css`, la planilla (`carta.csv`, `catalogo.csv`) o los datos de `app.js`, y las fotos.
 
+## Subir cambios
+
+Antes de cada `git push` conviene correr `./version.sh`. Cambia el número de versión de los CSS y JS, así el navegador de quien ya visitó el sitio no mezcla archivos viejos con nuevos.
+
 ## Verlo en tu compu
 
 ```bash
