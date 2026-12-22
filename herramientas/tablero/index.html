@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de ventas | Muestra</title>
+<meta name="description" content="Qué se vende, qué días y cuánto deja, a partir de una planilla. Muestra con datos de ejemplo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tablero de ventas">
+<meta property="og:description" content="Qué se vende, qué días y cuánto deja, a partir de una planilla. Muestra con datos de ejemplo.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/herramientas/tablero/compartir.jpg">
+<link rel="stylesheet" href="../../comun/base.css">
+<link rel="stylesheet" href="../panel.css">
+<style>
+.hallazgo{font-size:clamp(21px,2.5vw,28px);font-weight:600;line-height:1.3;letter-spacing:-.015em;max-width:34em;margin-bottom:26px}
+.graf{margin-bottom:44px}.graf h2{font-size:20px;margin-bottom:14px}.graf .pestanas{margin-bottom:16px}
+.mitades{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px)}
+.cols{position:relative;height:230px;margin:22px 0 30px 58px;border-bottom:1px solid #c2c2c2}
+.cols i{position:absolute;left:0;right:0;border-top:1px solid #e7e7e7;font:400 13px/1 var(--texto);color:#666}.cols i span{position:absolute;right:calc(100% + 8px);top:-7px;white-space:nowrap}
+.cols ol{position:absolute;inset:0;display:flex;list-style:none}
+.cols li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.cols li button{position:absolute;inset:0;width:100%;border:0;background:none;padding:0;cursor:default}
+.cols li b{width:min(24px,70%);background:#257de0;border-radius:4px 4px 0 0;min-height:1px}
+.cols li:hover b,.cols li:focus-within b{background:#1b64be}
+.cols em{font:600 13px/1 var(--texto);margin-bottom:6px;white-space:nowrap}
+.cols li>span{position:absolute;top:calc(100% + 8px);font-size:13px;color:#666;white-space:nowrap}
+.barras li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;min-height:38px;font-size:15px}
+.barras div{display:flex;align-items:center;gap:8px}
+.barras b{height:18px;background:#257de0;border-radius:0 4px 4px 0;flex:none;min-width:2px}
+.barras span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+details{border-block:1px solid var(--linea);margin-bottom:44px}summary{padding:15px 0;font-weight:600;cursor:pointer}details table{margin-bottom:18px}
+.propia{background:var(--suave);padding:22px;border-radius:6px}.propia p{max-width:66ch;margin:6px 0 14px}.propia .fila{justify-content:flex-start;margin:0}#error{margin:8px 0 0;color:var(--mal)}#error:empty{display:none}
+.propia .boton:focus-within{outline:3px solid var(--marca);outline-offset:2px}
+.globito{position:fixed;z-index:9;pointer-events:none;background:#191919;color:#fff;font-size:14px;line-height:1.4;padding:8px 11px;border-radius:5px;white-space:pre;transform:translate(-50%,calc(-100% - 12px))}
+@media(max-width:860px){.mitades{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:560px){.barras li{grid-template-columns:112px minmax(0,1fr)}.cols{margin-left:46px}#semanas li:nth-child(even)>span{display:none}details table{font-size:14px}}
+</style>
+</head>
+<body>
+<p class="muestra">Muestra con datos de ejemplo. Lo que cambies se guarda solo en este navegador.</p>
+<header class="cabeza"><div class="in"><h1>Tablero de ventas<small></small></h1><label class="ejemplo">Ejemplo<select></select></label><label class="ejemplo">Período<select id="periodo"><option value="4">Últimas 4 semanas</option><option value="8">Últimas 8 semanas</option><option value="12" selected>Últimas 12 semanas</option></select></label></div></header>
+<main class="in">
+<p class="hallazgo"></p>
+<dl class="resumen"></dl>
+<section class="graf"><h2>Ventas por semana</h2><div id="semanas"></div></section>
+<div class="mitades">
+  <section class="graf"><h2 id="tprod"></h2><div class="pestanas" role="group" aria-label="Ordenar productos por"><button type="button" data-o="venta" aria-pressed="true">Ventas</button><button type="button" data-o="deja" aria-pressed="false">Ganancia</button></div><div id="productos"></div></section>
+  <section class="graf"><h2>Promedio por día de la semana</h2><div id="dias"></div></section>
+</div>
+<details><summary>Ver los números en tabla</summary><table class="t"><thead><tr><th>Producto</th><th class="n">Unidades</th><th class="n">Ventas</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody id="tabla"></tbody></table></details>
+<section class="propia"><h2>Probalo con tu planilla</h2><p>Una fila por venta, con fecha, producto, cantidad, precio y costo. El archivo se lee en tu navegador y no se sube a ningún lado.</p><div class="fila"><label class="boton borde">Elegir archivo CSV<input id="archivo" type="file" accept=".csv,text/csv" class="oculto"></label><button class="liso" type="button" id="modelo">Bajar planilla modelo</button></div><p id="error" role="status"></p></section>
+</main>
+<div class="globito" role="status" hidden></div>
+<footer class="pie"><div class="in pie-credito"><span>Tablero de ventas</span><span>Hecho por Agustín Ceccacci</span></div></footer>
+<script src="../../comun/base.js"></script>
+<script src="../../comun/planilla.js"></script>
+<script src="../panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

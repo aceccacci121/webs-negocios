@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recordatorios | Muestra</title>
+<meta name="description" content="A quién avisarle hoy, con el mensaje de WhatsApp ya escrito. Muestra con datos de ejemplo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Recordatorios">
+<meta property="og:description" content="A quién avisarle hoy, con el mensaje de WhatsApp ya escrito. Muestra con datos de ejemplo.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/herramientas/recordatorios/compartir.jpg">
+<link rel="stylesheet" href="../../comun/base.css">
+<link rel="stylesheet" href="../panel.css">
+<style>
+textarea{width:100%;padding:11px 13px;border:1px solid var(--borde);border-radius:4px;font-weight:400;font-size:16px;line-height:1.5;resize:vertical;background:#fff}
+#texto p{font-size:15px;color:var(--gris)}
+.avisos td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:560px){.avisos thead{display:none}.avisos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--linea)}.avisos td{padding:0;border:0}.avisos td:nth-child(2){grid-column:1;color:var(--gris)}.avisos td:nth-child(3){grid-column:1;grid-row:3}.avisos td:nth-child(4){grid-column:2;grid-row:1}.avisos td:last-child{grid-column:2;grid-row:2/4;align-self:center}}
+</style>
+</head>
+<body>
+<p class="muestra">Muestra con datos de ejemplo. Lo que cambies se guarda solo en este navegador.</p>
+<header class="cabeza"><div class="in"><h1>Recordatorios<small></small></h1><label class="ejemplo">Ejemplo<select></select></label><button class="liso" type="button" data-reiniciar>Volver al ejemplo</button></div></header>
+<main class="in">
+<dl class="resumen"></dl>
+<div class="dos">
+  <section><div class="fila"><div class="pestanas" role="group" aria-label="Filtrar"></div></div>
+  <table class="t avisos"><thead><tr><th>Cliente</th><th>Motivo</th><th>Fecha</th><th>Estado</th><th><span class="oculto">Avisar</span></th></tr></thead><tbody></tbody></table></section>
+  <div class="lado">
+    <form class="caja" id="texto"><h2>Mensaje</h2><label class="campo">Texto que se manda<textarea id="plantilla" rows="6"></textarea></label><p>Podés usar {cliente}, {motivo}, {fecha} y {vence}, que cambia a "venció" si ya pasó.</p></form>
+    <form class="caja" id="nuevo"><h2>Sumar recordatorio</h2>
+      <label class="campo">Cliente<input id="cliente" autocomplete="off" required></label>
+      <label class="campo">Motivo<input id="motivo" autocomplete="off" required></label>
+      <div class="par"><label class="campo">Fecha<input id="fecha" type="date" required></label><label class="campo">Celular<input id="tel" type="tel" placeholder="11 2345-6789" autocomplete="off"></label></div>
+      <button class="boton">Sumar</button></form>
+  </div>
+</div>
+</main>
+<footer class="pie"><div class="in pie-credito"><span>Recordatorios</span><span>Hecho por Agustín Ceccacci</span></div></footer>
+<script src="../../comun/base.js"></script>
+<script src="../../comun/planilla.js"></script>
+<script src="../panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

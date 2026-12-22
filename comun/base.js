@@ -49,16 +49,16 @@ function proximosDias(n, cerrados = []) {
 const fechaCorta = d => d.toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
 const fechaLarga = d => d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-// Muestra cómo le llega el mensaje al negocio.
-function mensaje(texto) {
+// Muestra el mensaje antes de abrir WhatsApp. opc: titulo, nota y tel (con código de país).
+function mensaje(texto, opc = {}) {
   let d = $('.wa');
   if (!d) {
     d = document.createElement('dialog');
     d.className = 'wa';
-    d.innerHTML = `<header><b>Así le llega el mensaje al negocio</b><button type="button" aria-label="Cerrar">&times;</button></header>
+    d.innerHTML = `<header><b></b><button type="button" aria-label="Cerrar">&times;</button></header>
       <div class="chat"><div class="globo"></div></div>
       <footer><a target="_blank" rel="noopener">Probar en WhatsApp</a><button type="button">Copiar mensaje</button>
-      <p>En el sitio final se abre directo el chat del negocio. En esta muestra elegís vos a quién mandárselo.</p></footer>`;
+      <p></p></footer>`;
     document.body.append(d);
     $('header button', d).onclick = () => d.close();
     d.onclick = e => { if (e.target === d) d.close(); };
@@ -69,7 +69,9 @@ function mensaje(texto) {
       setTimeout(() => b.textContent = 'Copiar mensaje', 2200);
     };
   }
+  $('header b', d).textContent = opc.titulo || 'Así le llega el mensaje al negocio';
+  $('footer p', d).textContent = opc.nota || 'En el sitio final se abre directo el chat del negocio. En esta muestra elegís vos a quién mandárselo.';
   $('.globo', d).textContent = texto;
-  $('footer a', d).href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+  $('footer a', d).href = `https://wa.me/${opc.tel || ''}?text=${encodeURIComponent(texto)}`;
   d.showModal();
 }

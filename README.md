@@ -13,15 +13,28 @@ Seis sitios de muestra para negocios de barrio, hechos con HTML, CSS y JavaScrip
 | [Gimnasio](https://aceccacci121.github.io/webs-negocios/gimnasio/) | Planes, grilla semanal y clase de prueba |
 | [Eventos](https://aceccacci121.github.io/webs-negocios/eventos/) | Presupuesto con plano de mesas y consulta de fechas |
 
-Cada pedido, turno o consulta arma un mensaje de WhatsApp ordenado para el negocio.
+Cada pedido, turno o consulta arma un mensaje de WhatsApp ordenado para el negocio. La carta y el catálogo salen de una planilla, así el dueño cambia los precios sin tocar el código.
+
+## Herramientas
+
+| Herramienta | Qué hace |
+|---|---|
+| [Precios desde una planilla](https://aceccacci121.github.io/webs-negocios/herramientas/precios/) | Editás la planilla y la web cambia |
+| [Ficha de Google](https://aceccacci121.github.io/webs-negocios/herramientas/ficha/) | Revisión de la ficha de Maps, con informe |
+| [Inventario](https://aceccacci121.github.io/webs-negocios/herramientas/inventario/) | Stock, mínimos y pedido al proveedor |
+| [Recordatorios](https://aceccacci121.github.io/webs-negocios/herramientas/recordatorios/) | A quién avisarle, con el mensaje listo |
+| [Tablero de ventas](https://aceccacci121.github.io/webs-negocios/herramientas/tablero/) | Ventas, ganancia y mejores días |
+
+Más detalle en [herramientas/README.md](herramientas/README.md).
 
 ## Cómo está armado
 
-- `comun/`: lo compartido entre los sitios. Estilos base, tipografías, carrito, fechas y mensaje de WhatsApp.
+- `comun/`: lo compartido entre los sitios. Estilos base, tipografías, carrito, fechas, planillas y mensaje de WhatsApp.
+- `herramientas/`: las cinco herramientas, con estilo y funciones comunes en `panel.css` y `panel.js`.
 - Una carpeta por sitio, con `index.html`, `estilo.css`, `app.js` y sus fotos.
 - `portada/`: capturas que usa la página principal.
 
-Para adaptar un sitio a un negocio real se cambian los colores de `:root` en `estilo.css`, los datos del principio de `app.js` y las fotos.
+Para adaptar un sitio a un negocio real se cambian los colores de `:root` en `estilo.css`, la planilla (`carta.csv`, `catalogo.csv`) o los datos de `app.js`, y las fotos.
 
 ## Verlo en tu compu
 

@@ -1,0 +1,19 @@
+Código,Rubro,Producto,Presentación,Precio,Se vende de a,Disponible
+1001,Ladrillos,Ladrillo hueco 12×18×33,Por unidad,780,10,Sí
+1008,Ladrillos,Ladrillo hueco 18×18×33,Por unidad,1050,10,Sí
+1015,Ladrillos,Ladrillo común,Por unidad,260,50,Sí
+1022,Cemento y cal,Cemento Portland,Bolsa de 25 kg,6900,1,Sí
+1029,Cemento y cal,Cemento de albañilería,Bolsa de 25 kg,5200,1,Sí
+1036,Cemento y cal,Cal hidratada,Bolsa de 20 kg,4800,1,Sí
+1043,Cemento y cal,Pegamento para cerámicos,Bolsa de 25 kg,8900,1,Sí
+1050,Áridos,Arena,Por m³,42000,"0,5",Sí
+1057,Áridos,Piedra partida,Por m³,69000,"0,5",Sí
+1064,Áridos,Cascote,Por m³,31000,"0,5",Sí
+1071,Hierros,Hierro del 8,Barra de 12 m,11800,1,Sí
+1078,Hierros,Hierro del 10,Barra de 12 m,17900,1,Sí
+1085,Hierros,Malla sima 15×15,Panel de 2×3 m,38500,1,Sí
+1092,Techos,Chapa sinusoidal C25,Por metro,15900,1,Sí
+1099,Techos,Tirante de pino 2×4,Por metro,5400,1,Sí
+1106,Techos,Machimbre de pino,Por m²,14800,1,Sí
+1113,Herramientas,Carretilla,Rueda neumática,89000,1,Sí
+1120,Herramientas,Pala ancha,Mango de madera,27500,1,Sí

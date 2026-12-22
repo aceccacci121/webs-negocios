@@ -1,0 +1,39 @@
+/* Estilo común de las herramientas internas: tablas claras, poco color, pensado para usar parado en el mostrador. */
+:root{color-scheme:light;--fondo:#fff;--tinta:#1b2026;--marca:#1c5bb8;--marca2:#164a96;--gris:#5a636d;--linea:#d9dde1;--suave:#f4f6f8;--borde:#a9b0b8;--mal:#b3261e;--aviso:#8a5a00;--bien:#1b6e35;--texto:"Hanken Grotesk Variable",system-ui,sans-serif;--titulo:var(--texto);--radio:4px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h2{font-size:24px}
+.cabeza{border-bottom:1px solid var(--linea)}
+.cabeza .in{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-block:16px}
+.cabeza h1{font-size:25px;margin-right:auto}
+.cabeza h1 small{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--gris);margin-top:3px}
+.ejemplo{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--gris)}
+.ejemplo select{min-height:44px;padding:0 6px 0 11px;border:1px solid var(--borde);border-radius:4px;background:#fff;color:var(--tinta);font-weight:600}
+.liso{border:0;background:none;color:var(--marca);font-weight:600;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px}
+.borde{background:#fff;color:var(--marca);border-color:var(--marca)}.borde:hover{background:#eaf1fb}
+main{padding-block:clamp(24px,4vw,40px) 72px}
+.resumen{display:flex;flex-wrap:wrap;gap:16px clamp(28px,5vw,64px);margin-bottom:30px}
+.resumen dt{color:var(--gris);font-size:15px}
+.resumen dd{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.resumen dd small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--gris);display:block}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(28px,4vw,56px);align-items:start}
+.lado{display:grid;gap:34px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+form.caja{display:grid;gap:13px;background:var(--suave);padding:20px;border-radius:6px}
+form.caja .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t th{font-size:14px;font-weight:600;color:var(--gris);padding:9px 12px 9px 0;border-bottom:1px solid var(--borde)}
+.t td{padding:11px 12px 11px 0;border-bottom:1px solid var(--linea);vertical-align:middle}
+.t td b{font-weight:600}.t small{display:block;color:var(--gris);font-size:14px}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+.t .n+td:not(.n),.t .n+th:not(.n){padding-left:20px}
+.t td:last-child,.t th:last-child{padding-right:0}
+.est{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
+.est::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.est.mal{color:var(--mal)}.est.aviso{color:var(--aviso)}.est.bien{color:var(--bien);font-weight:500}
+.chico{min-height:42px;padding:0 15px;font-size:15px}
+.nota-pie{color:var(--gris);font-size:15px;margin-top:14px;max-width:70ch}
+.vacia{color:var(--gris);padding:18px 0}
+.pestanas{display:flex;gap:8px;flex-wrap:wrap}
+.pestanas button{min-height:44px;padding:0 15px;border:1px solid var(--borde);border-radius:4px;background:#fff;font-weight:500}
+.pestanas button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pie{border-top:1px solid var(--linea);color:var(--gris)}
+@media(max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}.resumen dd{font-size:24px}.cabeza h1{flex-basis:100%}}

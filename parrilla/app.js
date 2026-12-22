@@ -1,14 +1,15 @@
-// Carta: id, nombre, descripción y precio. Para adaptarla a otro negocio alcanza con cambiar esta lista.
-const CARTA = {
-  'Entradas': [['prov','Provoleta','Con orégano y aceite de oliva',9500],['emp','Empanada de carne','Cortada a cuchillo, frita o al horno',2200],['chor','Choripán','En pan francés, con chimichurri o criolla',6500],['morc','Morcilla','Criolla o vasca',5200],['moll','Mollejas','Al limón',14800]],
-  'Parrilla': [['dos','Parrillada para dos','Vacío, tira, pollo, chorizo, morcilla y riñón',46000],['vac','Vacío','400 g',19800],['tira','Asado de tira','Corte ancho, 500 g',21500],['ent','Entraña','350 g',24800],['bon','Bondiola','Al limón o a la mostaza',17200],['pol','Medio pollo','Deshuesado',14500]],
-  'Guarniciones': [['pap','Papas fritas','Clásicas o a la provenzal',7200],['ens','Ensalada mixta','Lechuga, tomate y cebolla',6400],['morr','Morrones asados','Con ajo y perejil',6800]],
-  'Postres': [['flan','Flan casero','Con dulce de leche y crema',6200],['vig','Queso y dulce','Membrillo o batata',5800]],
-  'Bebidas': [['agua','Agua','500 cc, con o sin gas',2600],['gas','Gaseosa','500 cc',3200],['cer','Cerveza','1 litro',7800],['vino','Vino de la casa','Malbec, 750 cc',9500]]
-};
+// La carta sale de una planilla: carta.csv o una hoja de Google publicada como CSV.
+// Para usar la del cliente se cambia esta dirección. Si no responde, se muestra carta.csv.
+const PLANILLA = 'carta.csv';
+let CARTA = {}, platos = [];
+
+function armarCarta(filas) {
+  platos = filas.filter(f => f.plato && aNumero(f.precio) > 0).map(f => ({ id: aId(f.plato), seccion: f.seccion || 'Otros', nombre: f.plato, detalle: f.descripcion || '', precio: aNumero(f.precio), hay: esSi(f.disponible) }));
+  CARTA = platos.reduce((o, p) => ((o[p.seccion] ??= []).push(p), o), {});
+}
+
 const TODO = 'Toda la carta';
-const platos = Object.values(CARTA).flat();
-const plato = id => platos.find(p => p[0] === id);
+const plato = id => platos.find(p => p.id === id && p.hay);
 let rubro = TODO;
 
 const cantidad = (id, n) => carro.de(id)
@@ -16,13 +17,13 @@ const cantidad = (id, n) => carro.de(id)
   : `<button data-mas="${id}" aria-label="Agregar ${n}">+</button>`;
 
 function pintar() {
-  $('.rubros').innerHTML = [TODO, ...Object.keys(CARTA)].map(r => `<button type="button" aria-pressed="${r === rubro}">${r}</button>`).join('');
-  $('.lista').innerHTML = Object.entries(CARTA).filter(([r]) => rubro === TODO || r === rubro).map(([r, ps]) => `<section><h3>${r}</h3><ul>${ps.map(([id, n, d, p]) =>
-    `<li><div><b>${n}</b><p>${d}</p></div><span class="pr">${pesos(p)}</span><span class="cant">${cantidad(id, n)}</span></li>`).join('')}</ul></section>`).join('');
+  $('.rubros').innerHTML = [TODO, ...Object.keys(CARTA)].map(r => `<button type="button" aria-pressed="${r === rubro}">${esc(r)}</button>`).join('');
+  $('.lista').innerHTML = Object.entries(CARTA).filter(([r]) => rubro === TODO || r === rubro).map(([r, ps]) => `<section><h3>${esc(r)}</h3><ul>${ps.map(p =>
+    `<li><div><b>${esc(p.nombre)}</b><p>${esc(p.detalle)}</p></div><span class="pr">${pesos(p.precio)}</span><span class="cant">${p.hay ? cantidad(p.id, esc(p.nombre)) : 'Hoy no hay'}</span></li>`).join('')}</ul></section>`).join('');
 
-  const ids = carro.ids(), unidades = ids.reduce((s, id) => s + carro.de(id), 0), total = ids.reduce((s, id) => s + plato(id)[3] * carro.de(id), 0);
+  const ids = carro.ids().filter(plato), unidades = ids.reduce((s, id) => s + carro.de(id), 0), total = ids.reduce((s, id) => s + plato(id).precio * carro.de(id), 0);
   $('.pedido ul').innerHTML = ids.length
-    ? ids.map(id => `<li><span>${carro.de(id)} × ${plato(id)[1]}</span><span>${pesos(plato(id)[3] * carro.de(id))}</span></li>`).join('') + `<li class="tot"><span>Total</span><span>${pesos(total)}</span></li>`
+    ? ids.map(id => `<li><span>${carro.de(id)} × ${esc(plato(id).nombre)}</span><span>${pesos(plato(id).precio * carro.de(id))}</span></li>`).join('') + `<li class="tot"><span>Total</span><span>${pesos(total)}</span></li>`
     : '<li class="vacio">Todavía no sumaste platos. Elegilos con el botón +.</li>';
   $('.pedido .boton').disabled = !ids.length;
   $('.barra').hidden = !ids.length;
@@ -40,7 +41,7 @@ $('.rubros').onclick = e => { if (e.target.matches('button')) { rubro = e.target
 $('.pedido fieldset').onchange = pregunta;
 $('.pedido form').onsubmit = e => {
   e.preventDefault();
-  mensaje(`Hola, quiero hacer un pedido:\n\n${carro.ids().map(id => `${carro.de(id)} x ${plato(id)[1]}`).join('\n')}\n\nTotal: ${pesos(pintar())}\n${$('[name=modo]:checked').value}: ${$('#detalle').value.trim()}`);
+  mensaje(`Hola, quiero hacer un pedido:\n\n${carro.ids().filter(plato).map(id => `${carro.de(id)} x ${plato(id).nombre}`).join('\n')}\n\nTotal: ${pesos(pintar())}\n${$('[name=modo]:checked').value}: ${$('#detalle').value.trim()}`);
 };
 $('#dia').innerHTML = proximosDias(12, [1, 2]).map(d => `<option>${fechaLarga(d)}</option>`).join('');
 $('.reserva form').onsubmit = e => {
@@ -48,4 +49,4 @@ $('.reserva form').onsubmit = e => {
   mensaje(`Hola, quiero reservar una mesa.\n\nDía: ${$('#dia').value}\nHora: ${$('#hora').value}\nPersonas: ${$('#gente').value}\nA nombre de: ${$('#quien').value.trim()}`);
 };
 recordarCampos(pregunta);
-pintar();
+usarPlanilla(PLANILLA, 'carta.csv', 'parrilla', filas => { armarCarta(filas); if (rubro !== TODO && !CARTA[rubro]) rubro = TODO; pintar(); });

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precios desde una planilla | Muestra</title>
+<meta name="description" content="Cambiás un precio en la planilla y la web se actualiza sola. Muestra con datos de ejemplo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Precios desde una planilla">
+<meta property="og:description" content="Cambiás un precio en la planilla y la web se actualiza sola. Muestra con datos de ejemplo.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/herramientas/precios/compartir.jpg">
+<link rel="stylesheet" href="../../comun/base.css">
+<link rel="stylesheet" href="../panel.css">
+<style>
+.lados{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+#suba{display:flex;align-items:center;gap:10px}#suba input{width:78px;min-height:42px;padding:0 8px;border:1px solid var(--borde);border-radius:4px;text-align:right}
+.hojita{overflow:auto;max-height:620px;border:1px solid var(--linea)}
+.hojita table{font-size:15px;min-width:520px}
+.hojita th{position:sticky;top:0;z-index:1;background:#eceff2;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--borde);white-space:nowrap}
+.hojita td{border-bottom:1px solid var(--linea);border-right:1px solid var(--linea);padding:0}
+.hojita td.fijo{padding:8px 10px;color:var(--gris)}
+.hojita input{width:100%;min-height:42px;border:0;background:none;padding:0 10px}.hojita input:focus{outline:2px solid var(--marca);outline-offset:-2px;background:#f3f8ff}
+.hojita .precio input{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hojita .precio{width:110px}
+.hojita td:last-child{width:120px}
+.hojita select{width:100%;min-height:42px;border:0;background:none;padding:0 6px}
+.hojita tr.cambio td{background:#fff7dc}
+.abajo{margin-top:12px}
+.tel{height:660px;border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}.tel iframe{border:0;width:100%;height:100%}
+.cambio{color:var(--bien);font-weight:600}
+@media(max-width:900px){.lados{grid-template-columns:minmax(0,1fr)}.hojita{max-height:430px}.hojita table{min-width:0}.hojita th{padding-inline:8px}.hojita input{padding:0 8px}.hojita .precio{width:88px}.hojita td:last-child{width:74px}.hojita td.fijo{padding:8px}.tel{height:560px}}
+</style>
+</head>
+<body>
+<p class="muestra">Muestra con datos de ejemplo. Lo que cambies se guarda solo en este navegador.</p>
+<header class="cabeza"><div class="in"><h1>Precios desde una planilla<small></small></h1><label class="ejemplo">Ejemplo<select></select></label><button class="liso" type="button" data-reiniciar>Volver al ejemplo</button></div></header>
+<main class="in">
+<div class="lados">
+  <section><div class="fila"><h2>La planilla</h2><form id="suba"><label>Aumentar todo <input id="pct" type="number" min="-90" max="300" step="0.5" value="10" inputmode="decimal"> %</label><button class="boton borde chico">Aplicar</button></form></div>
+  <div class="hojita"><table><thead></thead><tbody></tbody></table></div>
+  <div class="fila abajo"><button class="boton borde chico" type="button" id="deshacer" disabled>Deshacer</button><button class="liso" type="button" id="bajar">Bajar esta planilla</button></div>
+  <p class="nota-pie">En el negocio es una hoja de Google que editás desde el celular. La web tarda unos minutos en mostrar el cambio. Si la planilla falla, muestra los últimos precios guardados en el sitio.</p></section>
+  <section><div class="fila"><h2>La web</h2><span class="cambio" role="status"></span></div><div class="tel"><iframe title="Vista previa de la web"></iframe></div></section>
+</div>
+</main>
+<footer class="pie"><div class="in pie-credito"><span>Precios desde una planilla</span><span>Hecho por Agustín Ceccacci</span></div></footer>
+<script src="../../comun/base.js"></script>
+<script src="../../comun/planilla.js"></script>
+<script src="../panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

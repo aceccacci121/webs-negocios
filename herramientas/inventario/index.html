@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario | Muestra</title>
+<meta name="description" content="Stock al día, aviso de lo que falta y pedido al proveedor por WhatsApp. Muestra con datos de ejemplo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Inventario">
+<meta property="og:description" content="Stock al día, aviso de lo que falta y pedido al proveedor por WhatsApp. Muestra con datos de ejemplo.">
+<meta property="og:image" content="https://aceccacci121.github.io/webs-negocios/herramientas/inventario/compartir.jpg">
+<link rel="stylesheet" href="../../comun/base.css">
+<link rel="stylesheet" href="../panel.css">
+<style>
+#busca{min-height:44px;padding:0 13px;border:1px solid var(--borde);border-radius:4px;width:220px}
+.reponer li{padding:12px 0;border-bottom:1px solid var(--linea)}.reponer p{color:var(--gris);font-size:15px;margin:2px 0 9px}
+.movs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:15px}.movs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dicho{font-size:15px;min-height:1.5em}
+@media(max-width:560px){.stock thead{display:none}.stock tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--linea)}.stock td{padding:0;border:0}.stock td:nth-child(2)::after{content:" en stock";font-weight:400;color:var(--gris)}.stock td:nth-child(3){display:none}.stock td:nth-child(4){grid-row:2}.stock td:nth-child(5){grid-row:2;text-align:right}#busca{width:100%}.fila label{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<p class="muestra">Muestra con datos de ejemplo. Lo que cambies se guarda solo en este navegador.</p>
+<header class="cabeza"><div class="in"><h1>Inventario<small></small></h1><label class="ejemplo">Ejemplo<select></select></label><button class="liso" type="button" data-reiniciar>Volver al ejemplo</button></div></header>
+<main class="in">
+<dl class="resumen"></dl>
+<div class="dos">
+  <section><div class="fila"><div class="pestanas" role="group" aria-label="Filtrar"></div><label><span class="oculto">Buscar producto</span><input id="busca" type="search" placeholder="Buscar producto" autocomplete="off"></label></div>
+  <table class="t stock"><thead><tr><th>Producto</th><th class="n">Hay</th><th class="n">Mínimo</th><th>Estado</th><th><span class="oculto">Acción</span></th></tr></thead><tbody></tbody></table></section>
+  <div class="lado">
+    <form class="caja" id="mov"><h2>Anotar movimiento</h2>
+      <label class="campo">Producto<select id="prod"></select></label>
+      <div class="par"><label class="campo">Tipo<select id="tipo"><option value="-1">Salida</option><option value="1">Entrada</option></select></label><label class="campo">Cantidad<input id="cuanto" type="number" min="1" step="1" value="1" inputmode="numeric" required></label></div>
+      <button class="boton">Anotar</button><p class="dicho" role="status"></p></form>
+    <section><h2>Para reponer</h2><div class="reponer"></div></section>
+    <section><h2>Últimos movimientos</h2><ul class="movs"></ul><button class="liso" type="button" id="bajar">Bajar inventario en planilla</button></section>
+  </div>
+</div>
+</main>
+<footer class="pie"><div class="in pie-credito"><span>Inventario</span><span>Hecho por Agustín Ceccacci</span></div></footer>
+<script src="../../comun/base.js"></script>
+<script src="../../comun/planilla.js"></script>
+<script src="../panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

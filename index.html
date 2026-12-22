@@ -20,10 +20,13 @@ h1{font-size:clamp(36px,5.2vw,62px);line-height:1.05}
 .sitios h2{font-size:23px;margin-top:16px}
 .sitios p{color:var(--gris)}
 .sitios a:hover h2{color:var(--marca);text-decoration:underline;text-underline-offset:4px}
-.hago{margin-top:clamp(56px,8vw,100px);border-top:1px solid var(--linea);padding-block:clamp(36px,5vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.hago h2{font-size:21px;margin-bottom:6px}.hago p{color:var(--gris)}
+.mas{margin-top:clamp(56px,8vw,100px);border-top:1px solid var(--linea);padding-block:clamp(36px,5vw,60px)}
+.mas h2{font-size:clamp(27px,3.2vw,36px)}.mas p{color:var(--gris)}
+.mas ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,48px);margin:22px 0}
+.mas a{display:block;text-decoration:none;padding:18px 0;border-top:1px solid var(--linea)}
+.mas h3{font-size:19px;color:var(--marca)}.mas a:hover h3{text-decoration:underline;text-underline-offset:4px}
 .pie{border-top:1px solid var(--linea)}
-@media(max-width:760px){.inicio,.sitios,.hago{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.inicio,.sitios,.mas ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -38,7 +41,15 @@ h1{font-size:clamp(36px,5.2vw,62px);line-height:1.05}
 <li><a href="gimnasio/"><img src="portada/gimnasio.webp" alt="" width="960" height="600"><h2>Gimnasio</h2><p>Planes, grilla semanal de clases y clase de prueba.</p></a></li>
 <li><a href="eventos/"><img src="portada/eventos.webp" alt="" width="960" height="600"><h2>Salón de eventos</h2><p>Presupuesto estimado con plano de mesas y consulta de fechas.</p></a></li>
 </ul>
-<section class="hago"><div><h2>Sitios web</h2><p>Adaptados al celular y con los datos del negocio fáciles de actualizar.</p></div><div><h2>Inventarios</h2><p>Stock, precios y ventas en un solo lugar, sin planillas sueltas.</p></div><div><h2>A futuro</h2><p>De forma opcional, un bot de WhatsApp que responda las preguntas de siempre.</p></div></section>
+<section class="mas"><h2>Además de la web</h2><p>Herramientas para el día a día del negocio. Se pueden probar con datos de ejemplo.</p>
+<ul>
+<li><a href="herramientas/precios/"><h3>Precios desde una planilla</h3><p>El dueño cambia un precio y la web se actualiza sola.</p></a></li>
+<li><a href="herramientas/ficha/"><h3>Ficha de Google en orden</h3><p>Qué le falta a la ficha de Maps y qué corregir primero.</p></a></li>
+<li><a href="herramientas/inventario/"><h3>Inventario</h3><p>Stock al día, aviso de lo que falta y pedido al proveedor.</p></a></li>
+<li><a href="herramientas/recordatorios/"><h3>Recordatorios</h3><p>A quién avisarle hoy, con el mensaje ya escrito.</p></a></li>
+<li><a href="herramientas/tablero/"><h3>Tablero de ventas</h3><p>Qué se vende, qué días y cuánto deja.</p></a></li>
+</ul>
+<p class="fut">A futuro, y de forma opcional, un bot de WhatsApp que responda las preguntas de siempre.</p></section>
 </main>
 <footer class="pie"><div class="in pie-credito"><span>Agustín Ceccacci, Buenos Aires</span><a href="https://github.com/aceccacci121/webs-negocios">Código en GitHub</a></div></footer>
 </body>
